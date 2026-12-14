@@ -1,841 +1,461 @@
 <!DOCTYPE html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>GTAC VCE301 Student Logbook</title>
-    <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;700&amp;display=swap" rel="stylesheet">
-
-    <style>
-      body {
-        font-family: Figtree, sans-serif;
-        text-align: center;
-        margin: 20px;
-      }
-
-      .sidebar {
-        position: fixed;
-        top: 40px;
-        right: 10px;
-        display: flex;
-        flex-direction: column;
-        gap: 10px;
-      }
-      .sidebar button {
-        padding: 10px;
-        cursor: pointer;
-        background: #007bff;
-        color: white;
-        border: none;
-        border-radius: 5px;
-        font-family: inherit;
-      }
-      .container {
-        max-width: 800px;
-        margin: 20px;
-      }
-      .investigation {
-        margin-bottom: 50px;
-      }
-      .image-container {
-        justify-content: center;
-        align-items: center;
-        max-width: 100%;
-        height: auto;
-        margin-top: 20px;
-      }
-      textarea {
-        font-family: inherit;
-        width: 100%;
-        height: 100px;
-        margin-top: 20px;
-      }
-      .custom-upload-btn {
-        display: inline-block;
-        background: #007bff;
-        color: white;
-        padding: 10px 18px;
-        border-radius: 5px;
-        cursor: pointer;
-        font-family: inherit;
-        font-size: 1em;
-        margin-bottom: 10px;
-        transition: background 0.2s;
-      }
-      .custom-upload-btn:hover {
-        background: #0056b3;
-      }
-      .custom-upload-btn input[type="file"] {
-        display: none;
-      }
-    </style>
-  </head>
-
-  <body>
-    <div class="sidebar">
-      <br /><br /><br />
-      <img
-        src="https://gtac.edu.au/wp-content/themes/gtac/assets/images/logo-2024.png"
-        id="logoImage"
-        style="width: 40%; opacity: 0.5"
-      />
-      <button onclick="scrollToSection('exp1')">Investigation 1</button>
-      <button onclick="scrollToSection('exp2')">Investigation 2</button>
-      <button onclick="scrollToSection('exp3')">Investigation 3</button>
-      <button onclick="printPageAsPDF()">Save as PDF</button>
-    </div>
-
-    <div class="container">
-      <h1 style="text-align: center">
-        Applying Biotechnologies to Produce Human Insulin at GTAC
-      </h1>
-
-      <h2>Enter Your Names:</h2>
-      <textarea id="experiment1" placeholder="Type your names here"></textarea>
-
-      <h3 style="text-align: left; margin-left: 10%;"> Session outline: </h3>
-      <p style="text-align: left; margin-left: 10%;"> 
-      Investigation 1: Plasmid Diagnostics <br>
-      Investigation 2: Bacterial transformation <br>
-      Investigation 3: Selecting transformed bacteria </p>
-
-
-      <img
-        src="BacterialTransformationProtocol.png"
-        alt="Process of transforming bacteria with recombinant plasmid"
-        style="width: 80%"
-      />
-
-      <div id="exp1" class="experiment active">
-        <h2>Investigation 1: Plasmid Diagnostics</h2>
-        <h3>
-          Learning intention: To analyse restriction digest results using DNA
-          gel electrophoresis.
-        </h3>
-        <img
-          src="ComparePlasmids.png"
-          alt="Plasmid map comparison"
-          style="width: 100%"
-        />
-        <h4>
-          Identify 4 differences between the Original and the Recombinant
-          Plasmid Maps
-        </h4>
-        <textarea
-          id="experiment2"
-          placeholder="List 4 differences as you compare the Original and the Recombinant Plasmid Maps"
-        ></textarea>
-
-        <title>Results: Modelling Double digest on plasmids</title>
-        <style>
-          table {
-            width: 100%;
-            border-collapse: collapse;
-          }
-          th,
-          td {
-            border: 1px solid black;
-            padding: 8px;
-            text-align: left;
-          }
-          th {
-            background-color: #f2f2f2;
-          }
-          td[contenteditable="true"] {
-            background-color: #eaf7ff;
-          }
-        </style>
-
-        <body>
-          <h2>Results: Modelling Double digest on plasmids</h2>
-          
-       <h4 style="color: #ff6d3a">
-       Take a photo of your completed table for the double digest activity.
-        </h4>
-
-        <label class="custom-upload-btn">
-      Insert photo of your completed table here
-          <input
-            type="file"
-            accept="image/*"
-            onchange="addUploadedImage(event, 'imageContainer1')"
-          />
-        </label>
-        <div id="imageContainer1" class="image-container"></div>
-
-        </body>
-
-        <h2>Modelling: Gel Electrophoresis</h2>
-        <h4 style="color: #ff6d3a">
-          Take a picture of your predicted eGel results.
-        </h4>
-
-        <label class="custom-upload-btn">
-          Insert photo of your eGel model here
-          <input
-            type="file"
-            accept="image/*"
-            onchange="addUploadedImage(event, 'imageContainer2')"
-          />
-        </label>
-        <div id="imageContainer2" class="image-container"></div>
-        <h3 style="text-align: left;">
-          Summarise what is occurring during Gel Electrophoresis
-        </h3>
-        <textarea
-          id="experiment3"
-          placeholder="Type your summary of gel electrophoresis here"
-        ></textarea>
-      </div>
-
-      <h2>Results: Gel Electrophoresis</h2>
-      <img
-        src="RestrictionDigestTable.png"
-        alt="Egel Lanes"
-        style="width: 80%"
-      />
-
-      <h4 style="color: #ff6d3a">Insert picture of the eGel results</h4>
-      <label class="custom-upload-btn">
-        Upload a photo of your gel electrophoresis results here
-        <input
-          type="file"
-          accept="image/*"
-          onchange="addUploadedImage(event, 'imageContainer3')"
-        />
-      </label>
-
-      <div id="imageContainer3" class="image-container"></div>
-      <h2>Analysis: DNA Gel Electrophoresis results</h2>
-      <h3 style="text-align: left;">
-        Identify the tube that contains the recombinant plasmids (Tube 1 or Tube
-        2?).
-        <div>Justify your answer.</div>
-      </h3>
-      <textarea id="experiment4" placeholder="Type your answer here"></textarea>
-
-      <div id="exp2" class="experiment">
-        <h2>Investigation 2: Bacterial Transformation</h2>
-        <h3>
-          Learning intention: To refine a lab protocol to transform bacteria
-          with recombinant plasmids.
-        </h3>
-        <style>
-          .image-container {
-              display: flex;
-              justify-content: img-align: center;
-              gap: 10px; /* Adds space between images */
-          }
-          .image-container img {
-              width: 48%; /* Adjust width to fit side by side */
-              max-width: 800; /* Prevents images from getting too large */
-              height: auto; /* Maintains aspect ratio */
-              border-radius: 10px; /* Optional: Adds rounded corners */
-              box-shadow: 0px 4px 8px rgba(0, 0, 0, 0.2); /* Optional: Adds a shadow */
-          }
-        </style>
-        <div class="image-container">
-          <img
-            src="AimBacterialTransformation.png"
-            alt="Example Image"
-          />
-          <img
-            src="BacterialTransformationProtocol.png"
-            alt="Transformation Protocol"
-          />
-        </div>
-
-        <h3>Method:</h3>
-        <h3 style="color: #ff6d3a">Step 1: Making bacteria competent</h3>
-
-        <img
-          src="CaClcompetent.png"
-          alt="Using CaCl2 to make bacteria competent"
-          style="width: 100%"
-        />
-
-        <img
-          src="CaClGraph.png"
-          alt="CaCl2 graph"
-          style="width: 100%"
-        />
-        <h5>
-          Use this data to decide the Calcium chloride concentration that you
-          will use with your bacteria
-        </h5>
-        <textarea
-          id="experiment5"
-          placeholder="Select the concentration of CaCl2 here. Describe why we use Calcium chloride"
-        ></textarea>
-
-        <h3 style="color: #ff6d3a">Step 2: Heat Shock</h3>
-        <img
-          src="HeatShock.png"
-          alt="Heat Shock"
-          style="width: 100%"
-        />
-
-        <h4>
-          Select the temperature and time for heat shock using the provided data
-        </h4>
-
-        <textarea
-          id="experiment6"
-          placeholder="Type your selected conditions for heat shock here"
-        ></textarea>
-        <h4 style="text-align: left;">What is the purpose of heat shock?</h4>
-        <textarea
-          id="experiment7"
-          placeholder="Type the purpose of heat shock here"
-        ></textarea>
-        <h3 style="color: #ff6d3a">Step 3: Recovery</h3>
-        <h4>
-          Use the data to determine the recovery time for your transformation
-          protocol.
-        </h4>
-        <img
-          src="RecoveryGraph.png"
-          alt="Recovery Time graph"
-          style="width: 100%"
-        />
-        <textarea
-          id="experiment8"
-          placeholder="Insert recovery time here"
-        ></textarea>
-
-        <div id="exp3" class="experiment">
-          <h2>Investigation 3: Selecting for Transformed Bacteria</h2>
-          <h3>
-            Learning intention: To justify my selection of transformed bacteria for use in insulin production.
-          </h3>
-          <img
-            src="AimFluro.png"
-            alt="Investigation3Aim"
-            style="width: 100%"
-          />
-
-          <div>
-            <h5>
-              Describe the purpose of GFP and a limitation of using it in
-              bacterial transformation.
-            </h5>
-          </div>
-          <textarea
-            id="experiment9"
-            placeholder="Type your response here"
-          ></textarea>
-
-          <div>
-            <h4>
-              Hypothesis: How will you know that you have selected transformed
-              bacteria?
-            </h4>
-          </div>
-          <textarea
-            id="experiment10"
-            placeholder="It is expected that..."
-          ></textarea>
-
-          <h4>Modelling Activity: What is happening on each growth medium?</h4>
-          <h5 style="color: #ff6d3a">
-            Complete the model using coloured beads to represent the growth on different media (LB, LB/Amp, LB/Amp/ara). 
-          </h5>
-          <label class="custom-upload-btn">
-            Insert an image of your completed modelling activity here
-            <input
-              type="file"
-              accept="image/*"
-              onchange="addUploadedImage(event, 'imageContainer4')"
-            />
-          </label>
-          <div id="imageContainer4" class="image-container"></div>
-          <h4>
-            Using the model, summarise the purpose of the ingredients added to
-            the growth media (LB/Ampicillin/Arabinose)
-          </h4>
-          <textarea
-            id="experiment11"
-            placeholder="Record the purpose of the ingredients in the growth media (LB, Ampicillin and arabinose sugar)"
-          ></textarea>
-
-          <h3>Results: Fluorescence microscopy</h3>
-          <h5 style="color: #ff6d3a">
-            Go to the EVOS microscope and capture an image of your bacteria under the fluorescent microscope. 
-          </h5>
-<div style="margin: 24px 0;">
-  <table style="border-collapse: separate; border-spacing: 0; width: 100%; max-width: 100%; box-shadow: none; table-layout: fixed;">
-    <tr>
-  <td style="width:50%; text-align: center; font-weight: bold; background: #f8f8f8; padding: 10px 0; border-right: 2px solid #ccc;">1: +pREC E. coli  on LB/Amp media</td>
-  <td style="width:50%; text-align: center; font-weight: bold; background: #f8f8f8; padding: 10px 0;">2: +pREC E. coli on LB/Amp/Ara media</td>
-    </tr>
-    <tr>
-  <td style="width:50%; text-align: center; border-right: 2px solid #ccc; padding: 18px 0;">
-        <label class="custom-upload-btn">
-          Upload image
-          <input type="file" accept="image/*" onchange="addUploadedImage(event, 'imageContainer5')" />
-        </label>
-        <div id="imageContainer5" class="image-container" style="display: flex; justify-content: center; align-items: center; max-height: 400px;"></div>
-      </td>
-  <td style="width:50%; text-align: center; padding: 18px 0;">
-        <label class="custom-upload-btn">
-          Upload image
-          <input type="file" accept="image/*" onchange="addUploadedImage(event, 'imageContainer6')" />
-        </label>
-        <div id="imageContainer6" class="image-container" style="display: flex; justify-content: center; align-items: center; max-height: 400px;"></div>
-      </td>
-    </tr>
-  </table>
-</div>
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>GTAC VCE301 Student Logbook</title>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;700;800;900&amp;display=swap" rel="stylesheet">
 <style>
-  #imageContainer7 img, #imageContainer8 img {
-    max-width: 100%;
-    max-height: 400px;
-    object-fit: contain;
+  :root { --cream:#f7f3e3; --purple:#b794f6; --purple-dark:#9f75ee; --yellow:#fdc82f; --green:#12b76a;
+          --blue:#007bff; --card:#eef9fd; --red:#e5384f; --ink:#111; --header-h:76px; }
+  * { box-sizing:border-box; }
+  html { scroll-behavior:smooth; }
+  body { font-family:Figtree,sans-serif; margin:0; color:var(--ink); text-align:center; }
+
+  /* Header */
+  .site-header { position:fixed; top:0; left:0; right:0; height:var(--header-h); background:var(--cream); display:flex;
+    align-items:center; gap:24px; padding:0 32px; z-index:500; box-shadow:0 2px 10px rgba(0,0,0,.08); }
+  .brand { display:flex; align-items:center; gap:22px; }
+  .logo { height:52px; cursor:pointer; user-select:none; }
+  .brand-text { font-size:1.7rem; font-weight:900; letter-spacing:-.5px; padding-left:22px; border-left:2px solid var(--ink); line-height:1.2; }
+  .brand-text span, .title-accent { color:var(--green); }
+  .site-header nav { display:flex; gap:20px; flex:1; align-items:center; margin-left:12px; }
+  .site-header button { font-family:inherit; font-size:.95em; font-weight:600; color:var(--ink); border:none; border-radius:6px; padding:8px 22px; cursor:pointer; transition:background .2s; }
+  .nav-btn { background:var(--purple); } .nav-btn:hover { background:var(--purple-dark); }
+  .pdf-btn { background:var(--yellow); margin-left:auto; } .pdf-btn:hover { background:#eab520; }
+
+  /* Hero */
+  main { padding-top:var(--header-h); }
+  .hero-photos { display:flex; gap:12px; padding:0 24px; max-width:1000px; margin:0 auto; }
+  .hero-photos img { flex:1 1 0; min-width:0; height:200px; object-fit:cover; border-radius:100px; background:#e6e6e6; }
+  .hero-title { margin:28px 0 4px; font-size:clamp(2.6rem,8vw,4.5rem); font-weight:800; letter-spacing:-2px; line-height:1; }
+  .hero-title span { color:var(--green); }
+  .hero-sub { margin:0 0 20px; font-size:1.8rem; }
+
+  /* Sections + task cards */
+  .container { max-width:1000px; margin:0 auto; padding:0 20px 60px; }
+  section { scroll-margin-top:calc(var(--header-h) + 16px); }
+  .inv-title { margin:56px 0 6px; font-size:clamp(1rem,2vw,2.4rem); font-weight:800; text-transform:uppercase; letter-spacing:.14em; }
+  .li { margin:0 0 24px; font-size:1.05rem; }
+  .card { display:grid; grid-template-columns:1fr 1.3fr; gap:22px; background:var(--card); border-radius:28px; padding:20px; margin:0 0 22px; text-align:left; }
+  .card.solo { grid-template-columns:1fr; }
+  .media { background:#fff; border-radius:22px; padding:12px; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:12px; min-height:200px; }
+  .media > img { width:100%; height:auto; border-radius:10px; }
+  .pair { display:flex; gap:10px; width:100%; }
+  .media .pair img { flex:1 1 0; min-width:0; width:auto; max-width:100%; height:auto; border-radius:10px; }
+  .card h3 { margin:6px 0 14px; font-size:1.7rem; font-weight:800; }
+  .q { display:block; margin:10px 0 0; font-size:1.05rem; }
+  .task-note { color:#ff6d3a; font-weight:600; margin:0 0 8px; }
+  .cap { font-weight:700; font-size:.9rem; margin:0; text-align:center; }
+  textarea { font-family:inherit; font-size:1rem; width:100%; height:100px; margin:8px 0 14px; padding:10px; resize:vertical;
+    border:1.5px solid var(--purple); border-radius:6px; background:transparent; overflow:hidden; }
+  textarea:focus { outline:none; border-color:var(--purple-dark); box-shadow:0 0 0 3px rgba(183,148,246,.3); background:#fff; }
+
+  /* Uploads */
+  .upload { width:100%; display:flex; flex-direction:column; align-items:center; gap:8px; }
+  .upload-btn { display:inline-flex; align-items:center; gap:8px; cursor:pointer; background:#f4eeff; color:#5b3aa8; border:2px dashed var(--purple);
+    border-radius:16px; padding:22px 26px; font-weight:600; width:100%; justify-content:center; transition:all .2s; }
+  .upload-btn:hover { background:#e9ddff; transform:translateY(-1px); }
+  .upload-btn input { display:none; }
+  .upload.has-image .upload-btn { display:none; }
+  .upload[data-multi].has-image .upload-btn { display:inline-flex; width:auto; padding:5px 14px; font-size:.85rem; border-radius:20px; }
+  .upload[data-multi].has-image .upload-btn span { display:none; }
+  .upload[data-multi].has-image .upload-btn::after { content:"+ Add another"; }
+  .thumbs { display:flex; flex-wrap:wrap; gap:10px; justify-content:center; width:100%; }
+  .thumb { position:relative; max-width:100%; animation:pop .25s ease; }
+  .thumb img { max-width:100%; max-height:360px; border-radius:12px; display:block; box-shadow:0 2px 8px rgba(0,0,0,.15); }
+  .remove-x { position:absolute; top:-8px; right:-8px; width:26px; height:26px; padding:0; border:2px solid #fff; border-radius:50%;
+    background:var(--red); color:#fff; font-size:13px; font-weight:700; line-height:1; cursor:pointer; box-shadow:0 2px 6px rgba(0,0,0,.3); transition:transform .15s; }
+  .remove-x:hover { transform:scale(1.15); }
+  @keyframes pop { from { transform:scale(.85); opacity:0; } to { transform:scale(1); opacity:1; } }
+
+  /* Overlay */
+  .overlay { display:none; position:fixed; inset:0; background:rgba(0,0,0,.5); z-index:1000; justify-content:center; align-items:center; }
+  .overlay-content { background:#fff; padding:20px; border-radius:10px; width:300px; position:relative; box-shadow:0 4px 8px rgba(0,0,0,.3); }
+  .close-btn { position:absolute; top:10px; right:15px; font-size:20px; cursor:pointer; }
+  .overlay button { display:block; width:100%; background:var(--blue); color:#fff; padding:10px; border:none; border-radius:5px; cursor:pointer; margin-top:10px; font-family:inherit; }
+
+  /* Lightbox */
+  .media img, .thumb img { cursor:zoom-in; }
+  .lightbox { position:fixed; inset:0; z-index:2000; display:none; align-items:center; justify-content:center;
+    background:rgba(0,0,0,.85); padding:24px; cursor:zoom-out; }
+  .lightbox.open { display:flex; animation:fade .2s ease; }
+  .lightbox img { max-width:100%; max-height:100%; border-radius:12px; background:#fff; box-shadow:0 8px 30px rgba(0,0,0,.5); }
+  .lightbox-close { position:absolute; top:16px; right:20px; width:40px; height:40px; border:none; border-radius:50%;
+    background:#fff; color:var(--ink); font-size:20px; font-weight:700; cursor:pointer; }
+  @keyframes fade { from { opacity:0; } to { opacity:1; } }
+
+  @media (max-width:760px) {
+    .card { grid-template-columns:1fr; }
+    .site-header { gap:10px; padding:0 12px; overflow-x:auto; }
+    .logo { height:38px; } .brand { gap:10px; } .brand-text { font-size:1.1rem; padding-left:10px; }
+    .site-header nav { gap:8px; margin-left:0; } .site-header button { padding:8px 10px; font-size:.8em; white-space:nowrap; }
+    .hero-photos img { height:120px; border-radius:60px; }
+  }
+  @media print {
+    .site-header, .hero-photos, .overlay, .lightbox, .remove-x, .upload-btn { display:none !important; }
+    main { padding-top:0; } section { scroll-margin-top:0; }
+    .card { break-inside:avoid; -webkit-print-color-adjust:exact; print-color-adjust:exact; }
+    .upload.has-image .thumb { animation:none; }
   }
 </style>
+</head>
 
-          <h4 style="text-align: left;">Explain the purpose of these results i.e. why did you use an EVOS to take this image? </h4>
-          <textarea
-            id="experiment13"
-            placeholder="Type your response here"
-          ></textarea>
+<body>
+<header class="site-header">
+  <div class="brand">
+    <img src="https://gtac.edu.au/wp-content/themes/gtac/assets/images/logo-2024.png" id="logoImage" class="logo" alt="GTAC logo" />
+    <div class="brand-text">VCE<span>301</span></div>
+  </div>
+  <nav>
+    <button class="nav-btn" onclick="scrollToSection('exp1')">Investigation 1</button>
+    <button class="nav-btn" onclick="scrollToSection('exp2')">Investigation 2</button>
+    <button class="nav-btn" onclick="scrollToSection('exp3')">Investigation 3</button>
+    <button class="pdf-btn" onclick="printPageAsPDF()">Save as PDF</button>
+  </nav>
+</header>
 
-           <h3>Discussion: </h3>
-          <h4 style="text-align: left;">Describe the purpose of transforming bacteria. </h4>
-          <textarea
-            id="experiment14"
-            placeholder="Write your answer here"
-          ></textarea>
-           <h4 style="text-align: left;">What are some possible explanations for differences between the results you might see back at school? i.e. Limitations and errors?</h4>
-          <textarea
-            id="experiment15"
-            placeholder="Write your answer here"
-          ></textarea>
-          
-          <h3>Conclusion (back at school):</h3>
-          <textarea
-            id="experiment16"
-            placeholder="Write your conclusions here"
-          ></textarea>
+<main>
+  <!-- Replace with your photos. Hidden when printing. -->
+  <div class="hero-photos">
+    <img src="header-lab.jpg" alt="STEM Discovery Lab" />
+    <img src="header-students.jpg" alt="Students pipetting in the lab" />
+  </div>
+  <h1 class="hero-title">VCE<span>301</span></h1>
+  <p class="hero-sub">Applying biotechnologies to produce human insulin at GTAC</p>
+
+  <div class="container">
+    <div class="card solo">
+      <div>
+        <h3>Enter your names:</h3>
+        <textarea id="experiment1" placeholder="Type your names here"></textarea>
+      </div>
+     
+    </div>
+
+    <!-- ===== Investigation 1 ===== -->
+    <section id="exp1">
+      <h2 class="inv-title">Investigation 1: <span class="title-accent">Plasmid Diagnostics</span></h2>
+      <p class="li">Learning intention: To analyse restriction digest results using DNA gel electrophoresis.</p>
+
+      <div class="card">
+        <div class="media"><img src="ComparePlasmids.png" alt="Plasmid map comparison" /></div>
+        <div>
+          <h3>Compare the plasmid maps</h3>
+          <label class="q" for="experiment2">Identify 4 differences between the Original and the Recombinant Plasmid Maps</label>
+          <textarea id="experiment2" placeholder="List 4 differences as you compare the Original and the Recombinant Plasmid Maps"></textarea>
         </div>
       </div>
-    </div>
 
-    <script>
-      const TWELVE_HOURS = 12 * 60 * 60 * 1000;
-      // ------------------------------------------------------------------------
-      // Scroll to Section Function
-      // ------------------------------------------------------------------------
-      function scrollToSection(sectionId) {
-        document
-          .getElementById(sectionId)
-          .scrollIntoView({ behavior: "smooth" });
-      }
-
-      const DB_NAME = "imageStore";
-      const DB_VERSION = 1;
-      const IMAGE_EXPIRY = 12 * 60 * 60 * 1000; // 12 hours in milliseconds
-
-      // Open IndexedDB
-      function openDB() {
-        return new Promise((resolve, reject) => {
-          const request = indexedDB.open(DB_NAME, DB_VERSION);
-          request.onupgradeneeded = function (event) {
-            const db = event.target.result;
-            if (!db.objectStoreNames.contains("images")) {
-              db.createObjectStore("images", { keyPath: "id" });
-            }
-          };
-          request.onsuccess = function (event) {
-            resolve(event.target.result);
-          };
-          request.onerror = function (event) {
-            reject("Error opening database:", event.target.error);
-          };
-        });
-      }
-
-      // Save Image to IndexedDB
-      function saveImageToDB(containerId, imageData) {
-        openDB().then((db) => {
-          const transaction = db.transaction("images", "readwrite");
-          const store = transaction.objectStore("images");
-
-          // Generate a unique key for each image
-          const uniqueId = containerId + "_" + Date.now();
-
-          const imageEntry = {
-            id: uniqueId, // Unique key
-            containerId: containerId,
-            image: imageData,
-            timestamp: Date.now(),
-          };
-
-          store.put(imageEntry);
-        });
-      }
-
-      // Retrieve and Restore Images from IndexedDB
-      function restoreImagesFromDB() {
-        openDB().then((db) => {
-          const transaction = db.transaction("images", "readonly");
-          const store = transaction.objectStore("images");
-          const request = store.getAll();
-
-          request.onsuccess = function () {
-            const images = request.result;
-            const currentTime = Date.now();
-
-            images.forEach((imageEntry) => {
-              // Check if within expiry
-              if (currentTime - imageEntry.timestamp <= IMAGE_EXPIRY) {
-                // Display each image in the correct container
-                displayImage(imageEntry.image, imageEntry.containerId);
-              } else {
-                // Remove expired images
-                removeImageFromDB(imageEntry.id);
-              }
-            });
-          };
-        });
-      }
-
-      // Remove Image from IndexedDB
-      function removeImageFromDB(containerId) {
-        openDB().then((db) => {
-          const transaction = db.transaction("images", "readwrite");
-          const store = transaction.objectStore("images");
-          store.delete(containerId);
-        });
-      }
-
-      // Function to Display Image in its Container
-      function displayImage(imageData, containerId) {
-        const container = document.getElementById(containerId);
-        if (container) {
-          // Only clear if it is NOT container 4
-          if (containerId !== "imageContainer4") {
-            container.innerHTML = "";
-          }
-
-          const image = document.createElement("img");
-          image.src = imageData;
-          image.style.maxWidth = "100%";
-          container.appendChild(image);
-        }
-      }
-
-      // Modified Upload Image Function to Store in IndexedDB
-      function addUploadedImage(event, containerId) {
-        const file = event.target.files[0];
-        if (file) {
-          const reader = new FileReader();
-          reader.onload = function (e) {
-            const imageData = e.target.result;
-            saveImageToDB(containerId, imageData); // Save each image with a unique ID
-            displayImage(imageData, containerId); // Append the image in the UI
-          };
-          reader.readAsDataURL(file);
-        }
-      }
-
-      // Print Page as PDF
-      function printPageAsPDF() {
-        window.print();
-      }
-
-      // ------------------------------------------------------------------------
-      // Restore Images, Text, and Cells on Page Load
-      // ------------------------------------------------------------------------
-      document.addEventListener("DOMContentLoaded", function () {
-        // Restore Images from IndexedDB on page load
-        restoreImagesFromDB();
-
-        // Restore text areas from Session Storage on page load
-        document.querySelectorAll("textarea").forEach((textarea) => {
-          const savedText = sessionStorage.getItem(textarea.id);
-          if (savedText !== null) {
-            textarea.value = savedText;
-          }
-          // Save changes to both Session Storage and Local Storage
-          textarea.addEventListener("input", () => {
-            sessionStorage.setItem(textarea.id, textarea.value);
-            // Local Storage now includes a timestamp
-            const dataToStore = {
-              value: textarea.value,
-              timestamp: Date.now(),
-            };
-            localStorage.setItem(textarea.id, JSON.stringify(dataToStore));
-          });
-        });
-
-        // Restore editable table cells from Session Storage on page load
-        const editableCells = document.querySelectorAll(
-          "td[contenteditable=true]"
-        );
-        editableCells.forEach((cell, index) => {
-          const savedCellText = sessionStorage.getItem(`cell-${index}`);
-          if (savedCellText !== null) {
-            cell.innerText = savedCellText;
-          }
-          // Save changes to both Session Storage and Local Storage
-          cell.addEventListener("input", () => {
-            sessionStorage.setItem(`cell-${index}`, cell.innerText);
-            // Save to Local Storage with timestamp
-            const dataToStore = {
-              value: cell.innerText,
-              timestamp: Date.now(),
-            };
-            localStorage.setItem(`cell-${index}`, JSON.stringify(dataToStore));
-          });
-        });
-
-        // Restore the uploaded image from Session Storage if desired (not strictly required, but included here)
-        const uploadedImage = document.getElementById("uploadedImage");
-        if (uploadedImage) {
-          const savedImageData = sessionStorage.getItem("uploadedImage");
-          if (savedImageData) {
-            uploadedImage.src = savedImageData;
-            uploadedImage.style.display = "block";
-          }
-        }
-      });
-
-      // ------------------------------------------------------------------------
-      // Triple Click Detection for Logo
-      // ------------------------------------------------------------------------
-      let clickCount = 0;
-      let firstClickTime = 0;
-
-      document
-        .getElementById("logoImage")
-        .addEventListener("click", detectTripleClick);
-
-      function detectTripleClick() {
-        const currentTime = new Date().getTime();
-
-        // If no clicks yet, initialize
-        if (clickCount === 0) {
-          clickCount = 1;
-          firstClickTime = currentTime;
-        } else {
-          // If current time is still within 1 second of the first click
-          if (currentTime - firstClickTime <= 1000) {
-            clickCount++;
-            // If we reach 3 clicks within 1 second, prompt for password
-            if (clickCount === 3) {
-              promptForPassword();
-              // Reset click counter and time
-              clickCount = 0;
-              firstClickTime = 0;
-            }
-          } else {
-            // More than 1 second has passed since the first click,
-            // so reset and start over
-            clickCount = 1;
-            firstClickTime = currentTime;
-          }
-        }
-      }
-
-      // ------------------------------------------------------------------------
-      // Prompt for Password
-      // ------------------------------------------------------------------------
-      function promptForPassword() {
-        const userPassword = prompt("Please enter the password:");
-        if (userPassword === "123") {
-          showOverlay();
-        }
-      }
-
-      function showOverlay() {
-        document.getElementById("passwordOverlay").style.display = "flex";
-      }
-
-      function closeOverlay() {
-        document.getElementById("passwordOverlay").style.display = "none";
-      }
-
-      function restoreLocalStorageData() {
-        // Restore text areas from Local Storage
-        document.querySelectorAll("textarea").forEach((textarea) => {
-          const storedJson = localStorage.getItem(textarea.id);
-          if (storedJson) {
-            try {
-              const parsed = JSON.parse(storedJson);
-              if (Date.now() - parsed.timestamp <= TWELVE_HOURS) {
-                // If it's less than 12 hours old, restore the value
-                textarea.value = parsed.value;
-              } else {
-                // Otherwise, ignore or remove the stale data
-                console.log(
-                  `Data for ${textarea.id} is older than 12 hours; not restoring.`
-                );
-                // Optionally remove from Local Storage:
-                // localStorage.removeItem(textarea.id);
-              }
-            } catch (e) {
-              console.warn(
-                `Invalid JSON in localStorage for ${textarea.id}`,
-                e
-              );
-            }
-          }
-        });
-
-        // Restore table cells from Local Storage
-        document
-          .querySelectorAll("td[contenteditable=true]")
-          .forEach((cell, index) => {
-            const storedJson = localStorage.getItem(`cell-${index}`);
-            if (storedJson) {
-              try {
-                const parsed = JSON.parse(storedJson);
-                if (Date.now() - parsed.timestamp <= TWELVE_HOURS) {
-                  cell.innerText = parsed.value;
-                } else {
-                  console.log(
-                    `Data for cell-${index} is older than 12 hours; not restoring.`
-                  );
-                  // localStorage.removeItem(`cell-${index}`);
-                }
-              } catch (e) {
-                console.warn(
-                  `Invalid JSON in localStorage for cell-${index}`,
-                  e
-                );
-              }
-            }
-          });
-
-        // Close the overlay as before
-        closeOverlay();
-      }
-      // Function to restore a static image to the specified container
-      function restoreImage(containerId, imageSrc) {
-        const container = document.getElementById(containerId);
-        if (container) {
-          const image = document.createElement("img");
-          image.src = imageSrc; // Path to the static image
-          image.style.maxWidth = "100%";
-          container.innerHTML = ""; // Clear any previous content
-          container.appendChild(image);
-        } else {
-          console.error(`Container ${containerId} not found.`);
-        }
-      }
-
-      // Function to Clear All Images from IndexedDB and UI
-      function clearAllImages() {
-        openDB().then((db) => {
-          const transaction = db.transaction("images", "readwrite");
-          const store = transaction.objectStore("images");
-          store.clear(); // Clears all images from IndexedDB
-
-          // Remove images from UI
-          const imageContainers = [
-            "imageContainer1",
-            "imageContainer2",
-            "imageContainer3",
-            "imageContainer4",
-            "imageContainer5",
-            "imageContainer6",
-            "imageContainer7",
-            "imageContainer8",
-             ];
-
-          imageContainers.forEach((containerId) => {
-            const container = document.getElementById(containerId);
-            if (container) {
-              container.innerHTML = ""; // Clears the image display
-            }
-          });
-
-          alert("All stored images have been cleared!");
-        });
-      }
-    </script>
-    <!-- Overlay for Password-Protected Actions -->
-    <div id="passwordOverlay" class="overlay">
-      <div class="overlay-content">
-        <span class="close-btn" onclick="closeOverlay()">&times;</span>
-        <h2>Restore Panel</h2>
-        <p>Click a button below to place example images or restore data.</p>
-        <button onclick="restoreImage('imageContainer1', 'DoubleDigestTableAnswers.png')">
-          Double Digest Table
-        </button>
-        <button onclick="restoreImage('imageContainer2', 'gelmodel.JPG')">
-          Gel Model
-        </button>
-        <button onclick="restoreImage('imageContainer3', 'gelresult.JPG')">
-          Gel Result
-        </button>
-        <button onclick="restoreImage('imageContainer4', 'growthmodel.JPG')">
-          Bacterial Growth Model
-        </button>
-        <button onclick="restoreImage('imageContainer5', 'fluoro.JPG')">
-          Fluorescent Bacteria
-        </button>
-        <button onclick="restoreImage('imageContainer6', 'sample.JPG')">
-          Sample Result
-        </button>
-        <button onclick="clearAllImages()">
-          Clear All Images (DANGER-CANNOT UNDO)
-        </button>
-
-        <hr />
-        <button onclick="restoreLocalStorageData()">Restore Data</button>
+      <div class="card solo">
+        <div>
+          <h3>Modelling a double digest on plasmids</h3>
+          <p class="task-note">Take a photo of your completed table for the double digest activity.</p>
+          <div class="upload" data-n="1" data-label="Add photo of your table"></div>
+          <label class="q" for="experiment2">Explain the purpose of using two different endonucleases</label>
+          <textarea id="experiment2" placeholder="Type your explanation of a double digest here"></textarea>
+        </div>
       </div>
-    </div>
 
-    <style>
-      /* Overlay Styling */
-      .overlay {
-        display: none;
-        position: fixed;
-        top: 0;
-        left: 0;
-        width: 100%;
-        height: 100%;
-        background: rgba(0, 0, 0, 0.5);
-        z-index: 1000;
-        justify-content: center;
-        align-items: center;
-      }
+      <div class="card">
+        <div class="media"><div class="upload" data-n="2" data-label="Add photo of your eGel model"></div></div>
+        <div>
+          <h3>Modelling gel electrophoresis</h3>
+          <p class="task-note">Take a picture of your predicted eGel results.</p>
+          <label class="q" for="experiment3">Summarise what is occurring during gel electrophoresis</label>
+          <textarea id="experiment3" placeholder="Type your summary of gel electrophoresis here"></textarea>
+        </div>
+      </div>
 
-      .overlay-content {
-        background: white;
-        padding: 20px;
-        border-radius: 10px;
-        text-align: center;
-        box-shadow: 0px 4px 8px rgba(0, 0, 0, 0.3);
-        width: 300px;
-        position: relative;
-      }
+      <div class="card">
+        <div class="media">
+          <img src="RestrictionDigestTable.png" alt="Egel Lanes" />
+          <div class="upload" data-n="3" data-label="Add photo of your gel results"></div>
+        </div>
+        <div>
+          <h3>Analysing your gel results</h3>
+          <p class="task-note">Insert a picture of the eGel results.</p>
+          <label class="q" for="experiment4">Identify the tube that contains the recombinant plasmids (Tube 1 or Tube 2?). Justify your answer.</label>
+          <textarea id="experiment4" placeholder="Type your answer here"></textarea>
+        </div>
+      </div>
+    </section>
 
-      .close-btn {
-        position: absolute;
-        top: 10px;
-        right: 15px;
-        font-size: 20px;
-        cursor: pointer;
-      }
+    <!-- ===== Investigation 2 ===== -->
+    <section id="exp2">
+      <h2 class="inv-title">Investigation 2: <span class="title-accent">Bacterial Transformation</span></h2>
+      <h3>Learning intention: To refine a lab protocol to transform bacteria with recombinant plasmids.</h3>
 
-      .overlay button {
-        display: block;
-        width: 100%;
-        background: #007bff;
-        color: white;
-        padding: 10px;
-        border: none;
-        border-radius: 5px;
-        cursor: pointer;
-        margin-top: 10px;
-      }
+      <h3> To transform bacteria, we need a recombinant plasmid to enter the bacterial cell</h3>
+       <div class="media"><img src="BacterialTransformationProtocol.png" alt="Process of transforming bacteria with recombinant plasmid" /></div>
+            <div class="card">
+        <div class="media">
+          <img src="CaClcompetent.png" alt="Using CaCl2 to make bacteria competent" />
+          <img src="CaClGraph.png" alt="CaCl2 graph" />
+        </div>
+        <div>
+          <h3>Step 1: Making bacteria competent</h3>
+          <label class="q" for="experiment5">Use this data to decide the calcium chloride concentration you will use with your bacteria</label>
+          <textarea id="experiment5" placeholder="Select the concentration of CaCl2 here. Describe why we use calcium chloride"></textarea>
+        </div>
+      </div>
 
-      .overlay hr {
-        margin: 15px 0;
+      <div class="card">
+        <div class="media"><img src="HeatShock.png" alt="Heat Shock" /></div>
+        <div>
+          <h3>Step 2: Heat shock</h3>
+          <label class="q" for="experiment6">Select the temperature and time for heat shock using the provided data</label>
+          <textarea id="experiment6" placeholder="Type your selected conditions for heat shock here"></textarea>
+          <label class="q" for="experiment7">What is the purpose of heat shock?</label>
+          <textarea id="experiment7" placeholder="Type the purpose of heat shock here"></textarea>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="media"><img src="RecoveryGraph.png" alt="Recovery Time graph" /></div>
+        <div>
+          <h3>Step 3: Recovery</h3>
+          <label class="q" for="experiment8">Use the data to determine the recovery time for your transformation protocol</label>
+          <textarea id="experiment8" placeholder="Insert recovery time here"></textarea>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== Investigation 3 ===== -->
+    <section id="exp3">
+      <h2 class="inv-title">Investigation 3: <span class="title-accent">Selecting Transformed Bacteria</span></h2>
+      <p class="li">Learning intention: To justify my selection of transformed bacteria for use in insulin production.</p>
+
+      <div class="card">
+        <div class="media"><img src="AimFluro.png" alt="Investigation 3 aim" /></div>
+        <div>
+          <h3>GFP and your hypothesis</h3>
+          <label class="q" for="experiment9">Describe the purpose of GFP and a limitation of using it in bacterial transformation.</label>
+          <textarea id="experiment9" placeholder="Type your response here"></textarea>
+          <label class="q" for="experiment10">Hypothesis: How will you know that you have selected transformed bacteria?</label>
+          <textarea id="experiment10" placeholder="It is expected that..."></textarea>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="media"><div class="upload" data-n="4" data-multi data-label="Add photo of your model"></div></div>
+        <div>
+          <h3>Modelling: what is happening on each growth medium?</h3>
+          <p class="task-note">Complete the model using coloured beads to represent the growth on different media (LB, LB/Amp, LB/Amp/ara).</p>
+          <label class="q" for="experiment11">Using the model, summarise the purpose of the ingredients added to the growth media (LB/Ampicillin/Arabinose)</label>
+          <textarea id="experiment11" placeholder="Record the purpose of the ingredients in the growth media (LB, Ampicillin and arabinose sugar)"></textarea>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="media">
+          <p class="cap">1: +pREC E. coli on LB/Amp media</p>
+          <div class="upload" data-n="5" data-label="Upload image"></div>
+          <p class="cap">2: +pREC E. coli on LB/Amp/Ara media</p>
+          <div class="upload" data-n="6" data-label="Upload image"></div>
+        </div>
+        <div>
+          <h3>Results: fluorescence microscopy</h3>
+          <p class="task-note">Go to the EVOS microscope and capture an image of your bacteria under the fluorescent microscope.</p>
+          <label class="q" for="experiment13">Explain the purpose of these results, i.e. why did you use an EVOS to take this image?</label>
+          <textarea id="experiment13" placeholder="Type your response here"></textarea>
+        </div>
+      </div>
+
+      <div class="card solo">
+        <div>
+          <h3>Discussion and conclusion</h3>
+          <label class="q" for="experiment14">Describe the purpose of transforming bacteria.</label>
+          <textarea id="experiment14" placeholder="Write your answer here"></textarea>
+          <label class="q" for="experiment15">What are some possible explanations for differences between the results you might see back at school? i.e. limitations and errors</label>
+          <textarea id="experiment15" placeholder="Write your answer here"></textarea>
+          <label class="q" for="experiment16">Conclusion (back at school)</label>
+          <textarea id="experiment16" placeholder="Write your conclusions here"></textarea>
+        </div>
+      </div>
+    </section>
+  </div>
+</main>
+
+<div id="lightbox" class="lightbox" role="dialog" aria-label="Enlarged image">
+  <button class="lightbox-close" aria-label="Close">✕</button>
+  <img alt="" />
+</div>
+
+<div id="passwordOverlay" class="overlay">
+  <div class="overlay-content">
+    <span class="close-btn" onclick="closeOverlay()">&times;</span>
+    <h2>Restore Panel</h2>
+    <p>Click a button below to place example images or restore data.</p>
+    <button onclick="restoreImage('imageContainer1','DoubleDigestTableAnswers.png')">Double Digest Table</button>
+    <button onclick="restoreImage('imageContainer2','gelmodel.JPG')">Gel Model</button>
+    <button onclick="restoreImage('imageContainer3','gelresult.JPG')">Gel Result</button>
+    <button onclick="restoreImage('imageContainer4','growthmodel.JPG')">Bacterial Growth Model</button>
+    <button onclick="restoreImage('imageContainer5','fluoro.JPG')">Fluorescent Bacteria</button>
+    <button onclick="restoreImage('imageContainer6','sample.JPG')">Sample Result</button>
+    <button onclick="clearAllImages()">Clear All Images (DANGER-CANNOT UNDO)</button>
+    <hr />
+    <button onclick="restoreLocalStorageData()">Restore Data</button>
+  </div>
+</div>
+
+<script>
+  const TWELVE_HOURS = 12 * 60 * 60 * 1000;
+  const DB_NAME = "imageStore", DB_VERSION = 1, IMAGE_EXPIRY = TWELVE_HOURS;
+
+  function scrollToSection(id) { document.getElementById(id).scrollIntoView({ behavior: "smooth" }); }
+  function printPageAsPDF() { window.print(); }
+
+  // ---------- Upload widgets (built from <div class="upload" data-n="..">) ----------
+  function buildUploads() {
+    document.querySelectorAll(".upload").forEach((el) => {
+      const n = el.dataset.n;
+      el.innerHTML = `<label class="upload-btn">📷 <span>${el.dataset.label || "Add photo"}</span><input type="file" accept="image/*"></label><div id="imageContainer${n}" class="thumbs"></div>`;
+      el.querySelector("input").addEventListener("change", (e) => {
+        addUploadedImage(e, "imageContainer" + n);
+        e.target.value = "";
+      });
+    });
+  }
+  function syncUpload(container) {
+    const up = container.closest(".upload");
+    if (up) up.classList.toggle("has-image", container.children.length > 0);
+  }
+
+  // ---------- IndexedDB ----------
+  function openDB() {
+    return new Promise((resolve, reject) => {
+      const req = indexedDB.open(DB_NAME, DB_VERSION);
+      req.onupgradeneeded = (e) => {
+        if (!e.target.result.objectStoreNames.contains("images")) e.target.result.createObjectStore("images", { keyPath: "id" });
+      };
+      req.onsuccess = (e) => resolve(e.target.result);
+      req.onerror = (e) => reject(e.target.error);
+    });
+  }
+  function saveImageToDB(containerId, data, multi) {
+    return openDB().then((db) => new Promise((resolve) => {
+      const store = db.transaction("images", "readwrite").objectStore("images");
+      const id = containerId + "_" + Date.now();
+      const put = () => { store.put({ id, containerId, image: data, timestamp: Date.now() }); resolve(id); };
+      if (multi) return put();
+      store.getAll().onsuccess = (e) => {
+        e.target.result.filter((r) => r.containerId === containerId).forEach((r) => store.delete(r.id));
+        put();
+      };
+    }));
+  }
+  function removeImageFromDB(id) {
+    openDB().then((db) => db.transaction("images", "readwrite").objectStore("images").delete(id));
+  }
+  function restoreImagesFromDB() {
+    openDB().then((db) => {
+      const req = db.transaction("images", "readonly").objectStore("images").getAll();
+      req.onsuccess = () => {
+        const now = Date.now();
+        req.result.forEach((r) => {
+          if (now - r.timestamp <= IMAGE_EXPIRY) displayImage(r.image, r.containerId, r.id);
+          else removeImageFromDB(r.id);
+        });
+      };
+    });
+  }
+
+  // ---------- Show / add / remove photos ----------
+  function displayImage(data, containerId, dbId) {
+    const c = document.getElementById(containerId);
+    if (!c) return;
+    const multi = c.closest(".upload")?.hasAttribute("data-multi");
+    if (!multi) c.innerHTML = "";
+    const wrap = document.createElement("div");
+    wrap.className = "thumb";
+    const img = new Image();
+    img.src = data; img.alt = "Uploaded photo";
+    const x = document.createElement("button");
+    x.type = "button"; x.className = "remove-x"; x.textContent = "✕";
+    x.title = "Remove photo"; x.setAttribute("aria-label", "Remove photo");
+    x.onclick = () => { if (dbId) removeImageFromDB(dbId); wrap.remove(); syncUpload(c); };
+    wrap.append(img, x);
+    c.appendChild(wrap);
+    syncUpload(c);
+  }
+  function addUploadedImage(event, containerId) {
+    const file = event.target.files[0];
+    if (!file) return;
+    const multi = document.getElementById(containerId).closest(".upload")?.hasAttribute("data-multi");
+    const reader = new FileReader();
+    reader.onload = (e) => saveImageToDB(containerId, e.target.result, multi)
+      .then((id) => displayImage(e.target.result, containerId, id));
+    reader.readAsDataURL(file);
+  }
+  function restoreImage(containerId, src) { displayImage(src, containerId, null); }
+  function clearAllImages() {
+    openDB().then((db) => {
+      db.transaction("images", "readwrite").objectStore("images").clear();
+      for (let i = 1; i <= 6; i++) {
+        const c = document.getElementById("imageContainer" + i);
+        if (c) { c.innerHTML = ""; syncUpload(c); }
       }
-    </style>
-  </body>
+      alert("All stored images have been cleared!");
+    });
+  }
+
+  // ---------- Click an image to enlarge ----------
+  const lightbox = document.getElementById("lightbox");
+  const lightboxImg = lightbox.querySelector("img");
+  function openLightbox(src, alt) {
+    lightboxImg.src = src;
+    lightboxImg.alt = alt || "";
+    lightbox.classList.add("open");
+  }
+  function closeLightbox() { lightbox.classList.remove("open"); }
+  document.addEventListener("click", (e) => {
+    const img = e.target.closest(".media img, .thumb img");
+    if (img) openLightbox(img.src, img.alt);
+  });
+  lightbox.addEventListener("click", closeLightbox);
+  document.addEventListener("keydown", (e) => { if (e.key === "Escape") closeLightbox(); });
+
+  // ---------- Text: autosave + auto-grow (so long answers print in full) ----------
+  function grow(t) { t.style.height = "auto"; t.style.height = Math.max(100, t.scrollHeight + 2) + "px"; }
+
+  document.addEventListener("DOMContentLoaded", () => {
+    buildUploads();
+    restoreImagesFromDB();
+    document.querySelectorAll("textarea").forEach((t) => {
+      const saved = sessionStorage.getItem(t.id);
+      if (saved !== null) t.value = saved;
+      grow(t);
+      t.addEventListener("input", () => {
+        grow(t);
+        sessionStorage.setItem(t.id, t.value);
+        localStorage.setItem(t.id, JSON.stringify({ value: t.value, timestamp: Date.now() }));
+      });
+    });
+  });
+  window.addEventListener("beforeprint", () => document.querySelectorAll("textarea").forEach(grow));
+
+  function restoreLocalStorageData() {
+    document.querySelectorAll("textarea").forEach((t) => {
+      const json = localStorage.getItem(t.id);
+      if (!json) return;
+      try {
+        const p = JSON.parse(json);
+        if (Date.now() - p.timestamp <= TWELVE_HOURS) { t.value = p.value; grow(t); }
+      } catch (e) { console.warn("Invalid JSON in localStorage for " + t.id, e); }
+    });
+    closeOverlay();
+  }
+
+  // ---------- Triple-click logo -> password -> restore panel ----------
+  let clickCount = 0, firstClickTime = 0;
+  document.getElementById("logoImage").addEventListener("click", () => {
+    const now = Date.now();
+    if (clickCount === 0 || now - firstClickTime > 1000) { clickCount = 1; firstClickTime = now; return; }
+    if (++clickCount === 3) { clickCount = 0; firstClickTime = 0; if (prompt("Please enter the password:") === "123") showOverlay(); }
+  });
+  function showOverlay() { document.getElementById("passwordOverlay").style.display = "flex"; }
+  function closeOverlay() { document.getElementById("passwordOverlay").style.display = "none"; }
+</script>
+</body>
 </html>
